@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10141c">
+<meta name="description" content="Personal portfolio of a Junior Cybersecurity and OSINT Analyst and Vibe Coder.">
+<title>Cyber Intelligence | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #10141c;
+  --surface: #171e29;
+  --surface2: #1c2633;
+  --text: #edf2f8;
+  --muted: #98a5b6;
+  --accent: #76aef4;
+  --border: #293545;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(16,20,28,.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  gap: 20px;
+}
+
+.logo {
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-size: 17px;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 26px;
+  list-style: none;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.hero {
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 90px 0;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 82px);
+  line-height: 1.08;
+  letter-spacing: -4px;
+  margin-bottom: 24px;
+}
+
+h1 span { color: var(--accent); }
+
+.hero p {
+  max-width: 610px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 34px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #101820;
+  border-color: var(--accent);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  opacity: .85;
+}
+
+section { padding: 85px 0; }
+
+.section-label {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -1.5px;
+  margin-bottom: 32px;
+}
+
+.about-text {
+  color: var(--muted);
+  max-width: 760px;
+  font-size: 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 25px;
+  transition: .25s;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.card .number {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.card h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.card p, .card li {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.card ul {
+  padding-left: 18px;
+  margin-top: 14px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.tag {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 8px 13px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #b9cbe0;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+}
+
+.project .status {
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 17px;
+}
+
+.project p { margin-bottom: 20px; }
+
+.project small {
+  margin-top: auto;
+  color: #788da7;
+  font-size: 11px;
+}
+
+.project-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 11px 16px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #101820;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  transition: .2s;
+}
+
+.project-link:hover {
+  opacity: .8;
+  transform: translateY(-2px);
+}
+
+.timeline {
+  border-left: 1px solid var(--border);
+  margin-left: 8px;
+  padding-left: 27px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 9px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.timeline-item h3 { font-size: 16px; }
+
+.timeline-item p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.contact-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 35px;
+}
+
+.contact-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.contact-item {
+  padding: 17px;
+  background: var(--surface2);
+  border-radius: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.contact-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.contact-item a:hover { color: var(--accent); }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 25px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media(max-width: 700px) {
+  .nav-links { gap: 12px; font-size: 11px; }
+  .grid { grid-template-columns: 1fr; }
+  .contact-list { grid-template-columns: 1fr; }
+  h1 { letter-spacing: -2px; }
+  .hero { min-height: 520px; }
+}
+
+@media(max-width: 430px) {
+  .nav-links {
+    display: flex;
+    gap: 10px;
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    padding: 15px 0;
+  }
+
+  .logo { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo">CYBER<span>.</span>PORTFOLIO</a>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">My Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero container" id="home">
+  <div class="eyebrow">PERSONAL PORTFOLIO / 2026</div>
+  <h1>CYBER.<br>OSINT.<br><span>CODE.</span></h1>
+
+  <p>
+    Junior Cybersecurity & OSINT Analyst.
+    Vibe Coder exploring the intersection of
+    cybersecurity, open-source intelligence
+    and artificial intelligence.
+  </p>
+
+  <div class="actions">
+    <a href="#projects" class="btn primary">Explore my work ↗</a>
+    <a href="#contact" class="btn">Contact me</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-label">01 / ABOUT ME</div>
+    <h2>About Me</h2>
+
+    <p class="about-text">
+      Привет! Я начинающий специалист, развивающийся
+      в направлениях Cybersecurity, OSINT и Vibe Coding.
+
+      Меня интересует цифровая безопасность, анализ
+      открытых источников информации, исследование
+      цифровых следов и создание полезных инструментов
+      с использованием современных AI-технологий.
+
+      Сейчас я активно изучаю новые технологии,
+      практикуюсь и формирую собственный технический
+      стек. Моя цель — превратить знания в реальные
+      проекты и профессиональный опыт.
+    </p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-label">02 / EXPERTISE</div>
+    <h2>Areas of Interest</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="number">01 — SECURITY</div>
+        <h3>Cybersecurity</h3>
+        <p>
+          Изучение принципов информационной безопасности,
+          защиты цифровых систем и анализа угроз.
+        </p>
+        <div class="skills">
+          <span class="tag">Security Fundamentals</span>
+          <span class="tag">Networking</span>
+          <span class="tag">Linux</span>
+          <span class="tag">CTF Learning</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="number">02 — INTELLIGENCE</div>
+        <h3>OSINT Analysis</h3>
+        <p>
+          Исследование информации из открытых источников,
+          проверка данных и цифровая аналитика.
+        </p>
+        <div class="skills">
+          <span class="tag">Open Sources</span>
+          <span class="tag">Digital Footprints</span>
+          <span class="tag">Research</span>
+          <span class="tag">Verification</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="number">03 — DEVELOPMENT</div>
+        <h3>Vibe Coding</h3>
+        <p>
+          Разработка сайтов, инструментов и прототипов
+          с использованием AI-assisted development.
+        </p>
+        <div class="skills">
+          <span class="tag">HTML / CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">AI Tools</span>
+          <span class="tag">Automation</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MY PROJECTS -->
+
+<section id="projects">
+  <div class="container">
+
+    <div class="section-label">03 / MY WORK</div>
+    <h2>My Projects</h2>
+
+    <div class="grid">
+
+      <!-- ANIXPVP PROJECT -->
+
+      <div class="card project">
+        <div class="status">● LIVE PROJECT</div>
+
+        <h3>🎮 AnixPVP</h3>
+
+        <p>
+          Полноценный сайт Minecraft PvP-сервера.
+          На сайте представлены игровые привилегии,
+          внутриигровая валюта, акции, отзывы игроков
+          и информация о поддержке.
+        </p>
+
+        <small>HTML / CSS / JavaScript / Web Development</small>
+
+        <a
+          href="https://igdjdhdb-afk.github.io/website/"
+          class="project-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Открыть проект ↗
+        </a>
+      </div>
+
+      <!-- OSINT -->
+
+      <div class="card project">
+        <div class="status">PLANNED PROJECT</div>
+
+        <h3>OSINT Research</h3>
+
+        <p>
+          Учебное исследование открытых источников,
+          проверка достоверности информации и
+          документирование результатов.
+        </p>
+
+        <small>OSINT / Research / Verification</small>
+      </div>
+
+      <!-- CYBERSECURITY -->
+
+      <div class="card project">
+        <div class="status">PLANNED PROJECT</div>
+
+        <h3>Cybersecurity Lab</h3>
+
+        <p>
+          Практическое изучение сетевых технологий,
+          основ Linux, безопасности и учебных CTF-задач.
+        </p>
+
+        <small>Cybersecurity / Linux / CTF</small>
+      </div>
+
+      <!-- AI DEVELOPMENT -->
+
+      <div class="card project">
+        <div class="status">PLANNED PROJECT</div>
+
+        <h3>AI Web Development</h3>
+
+        <p>
+          Создание веб-приложений и цифровых инструментов
+          с применением AI-assisted coding.
+        </p>
+
+        <small>Vibe Coding / AI / Web</small>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="learning">
+  <div class="container">
+    <div class="section-label">04 / DEVELOPMENT</div>
+    <h2>Learning Journey</h2>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <h3>Cybersecurity Fundamentals</h3>
+        <p>Изучение сетей, операционных систем и базовой безопасности.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>OSINT Methodology</h3>
+        <p>Изучение инструментов, методов поиска и проверки открытых данных.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>AI & Vibe Coding</h3>
+        <p>Практика разработки приложений и автоматизации с помощью AI.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Building a Portfolio</h3>
+        <p>Создание собственных проектов и документирование результатов.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-label">05 / GET IN TOUCH</div>
+    <h2>Let's Connect.</h2>
+
+    <div class="contact-box">
+
+      <p style="color:var(--muted);font-size:14px">
+        Open to learning opportunities, collaboration,
+        networking and interesting technical projects.
+      </p>
+
+      <div class="contact-list">
+
+        <div class="contact-item">
+          <span>TELEGRAM</span>
+          <a href="https://t.me/bogReddit" target="_blank" rel="noopener noreferrer">@bogReddit ↗</a>
+        </div>
+
+        <div class="contact-item">
+          <span>DISCORD</span>
+          slim_swat
+        </div>
+
+        <div class="contact-item">
+          <span>EMAIL</span>
+          <a href="mailto:xamtidamti@gmail.com">xamtidamti@gmail.com ↗</a>
+        </div>
+
+        <div class="contact-item">
+          <span>GITHUB</span>
+          Coming soon
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 — Personal Cyber Intelligence Portfolio.
+    Built with curiosity and ambition.
+  </div>
+</footer>
+
+</body>
+</html>
