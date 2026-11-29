@@ -1,544 +1,429 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10141c">
-<meta name="description" content="Personal portfolio of a Junior Cybersecurity and OSINT Analyst and Vibe Coder.">
-<title>Cyber Intelligence | Portfolio</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --bg: #10141c;
-  --surface: #171e29;
-  --surface2: #1c2633;
-  --text: #edf2f8;
-  --muted: #98a5b6;
-  --accent: #76aef4;
-  --border: #293545;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: 'Inter', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.7;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.container {
-  width: min(1100px, 90%);
-  margin: auto;
-}
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(16,20,28,.92);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-}
-
-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 72px;
-  gap: 20px;
-}
-
-.logo {
-  font-weight: 800;
-  letter-spacing: 2px;
-  font-size: 17px;
-}
-
-.logo span { color: var(--accent); }
-
-.nav-links {
-  display: flex;
-  gap: 26px;
-  list-style: none;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.nav-links a:hover { color: var(--accent); }
-
-.hero {
-  min-height: 620px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 90px 0;
-}
-
-.eyebrow {
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  margin-bottom: 22px;
-}
-
-h1 {
-  font-size: clamp(42px, 8vw, 82px);
-  line-height: 1.08;
-  letter-spacing: -4px;
-  margin-bottom: 24px;
-}
-
-h1 span { color: var(--accent); }
-
-.hero p {
-  max-width: 610px;
-  color: var(--muted);
-  font-size: 16px;
-}
-
-.actions {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-top: 34px;
-}
-
-.btn {
-  padding: 13px 22px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  font-size: 13px;
-  font-weight: 600;
-  transition: .2s;
-}
-
-.btn.primary {
-  background: var(--accent);
-  color: #101820;
-  border-color: var(--accent);
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-  opacity: .85;
-}
-
-section { padding: 85px 0; }
-
-.section-label {
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  margin-bottom: 12px;
-}
-
-h2 {
-  font-size: clamp(28px, 4vw, 42px);
-  letter-spacing: -1.5px;
-  margin-bottom: 32px;
-}
-
-.about-text {
-  color: var(--muted);
-  max-width: 760px;
-  font-size: 15px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 25px;
-  transition: .25s;
-}
-
-.card:hover {
-  border-color: var(--accent);
-  transform: translateY(-4px);
-}
-
-.card .number {
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 22px;
-}
-
-.card h3 {
-  font-size: 18px;
-  margin-bottom: 12px;
-}
-
-.card p, .card li {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.card ul {
-  padding-left: 18px;
-  margin-top: 14px;
-}
-
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.tag {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  padding: 8px 13px;
-  border-radius: 6px;
-  font-size: 12px;
-  color: #b9cbe0;
-}
-
-.project {
-  display: flex;
-  flex-direction: column;
-  min-height: 220px;
-}
-
-.project .status {
-  color: var(--accent);
-  font-size: 10px;
-  letter-spacing: 2px;
-  font-weight: 700;
-  margin-bottom: 17px;
-}
-
-.project p { margin-bottom: 20px; }
-
-.project small {
-  margin-top: auto;
-  color: #788da7;
-  font-size: 11px;
-}
-
-.timeline {
-  border-left: 1px solid var(--border);
-  margin-left: 8px;
-  padding-left: 27px;
-}
-
-.timeline-item {
-  position: relative;
-  margin-bottom: 28px;
-}
-
-.timeline-item::before {
-  content: "";
-  position: absolute;
-  left: -33px;
-  top: 9px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.timeline-item h3 { font-size: 16px; }
-.timeline-item p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.contact-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 35px;
-}
-
-.contact-list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  margin-top: 25px;
-}
-
-.contact-item {
-  padding: 17px;
-  background: var(--surface2);
-  border-radius: 8px;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-.contact-item span {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-  margin-bottom: 5px;
-}
-
-.contact-item a:hover { color: var(--accent); }
-
-footer {
-  border-top: 1px solid var(--border);
-  padding: 25px 0;
-  text-align: center;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-@media(max-width: 700px) {
-  .nav-links { gap: 12px; font-size: 11px; }
-  .grid { grid-template-columns: 1fr; }
-  .contact-list { grid-template-columns: 1fr; }
-  h1 { letter-spacing: -2px; }
-  .hero { min-height: 520px; }
-}
-
-@media(max-width: 430px) {
-  .nav-links { display: none; }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnixPVP — Привилегии и Валюта</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
 <header>
-  <div class="container">
-    <nav>
-      <a href="#home" class="logo">CYBER<span>.</span>PORTFOLIO</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
+    <div class="container header-inner">
+        <a href="#home" class="logo">
+            <span class="logo-icon">🔮</span>
+            <span class="logo-text">Anix<span>PVP</span></span>
+        </a>
+        <nav>
+            <a href="#home">Главная</a>
+            <a href="#privileges">Привилегии</a>
+            <a href="#currency">Валюта</a>
+            <a href="#promo">Акции</a>
+            <a href="#reviews">Отзывы</a>
+            <a href="#support">Поддержка</a>
+        </nav>
+    </div>
 </header>
 
-<main>
-
-<section class="hero container" id="home">
-  <div class="eyebrow">PERSONAL PORTFOLIO / 2026</div>
-  <h1>CYBER.<br>OSINT.<br><span>CODE.</span></h1>
-  <p>
-    Junior Cybersecurity & OSINT Analyst.
-    Vibe Coder exploring the intersection of
-    cybersecurity, open-source intelligence
-    and artificial intelligence.
-  </p>
-  <div class="actions">
-    <a href="#projects" class="btn primary">Explore my work ↗</a>
-    <a href="#contact" class="btn">Contact me</a>
-  </div>
-</section>
-
-<section id="about">
-  <div class="container">
-    <div class="section-label">01 / ABOUT ME</div>
-    <h2>About Me</h2>
-    <p class="about-text">
-      Привет! Я начинающий специалист, развивающийся
-      в направлениях Cybersecurity, OSINT и Vibe Coding.
-
-      Меня интересует цифровая безопасность, анализ
-      открытых источников информации, исследование
-      цифровых следов и создание полезных инструментов
-      с использованием современных AI-технологий.
-
-      Сейчас я активно изучаю новые технологии,
-      практикуюсь и формирую собственный технический
-      стек. Моя цель — превратить знания в реальные
-      проекты и профессиональный опыт.
-    </p>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="container">
-    <div class="section-label">02 / EXPERTISE</div>
-    <h2>Areas of Interest</h2>
-
-    <div class="grid">
-      <div class="card">
-        <div class="number">01 — SECURITY</div>
-        <h3>Cybersecurity</h3>
-        <p>
-          Изучение принципов информационной безопасности,
-          защиты цифровых систем и анализа угроз.
-        </p>
-        <div class="skills">
-          <span class="tag">Security Fundamentals</span>
-          <span class="tag">Networking</span>
-          <span class="tag">Linux</span>
-          <span class="tag">CTF Learning</span>
+<!-- ГЛАВНАЯ -->
+<section id="home" class="hero">
+    <div class="container hero-content">
+        <div class="hero-badge">🎮 Добро пожаловать на</div>
+        <h1>Anix<span>PVP</span></h1>
+        <p>Лучший PvP-сервер с крутыми привилегиями</p>
+        <div class="ip-box">
+            <span class="ip-label">IP сервера</span>
+            <strong class="ip-value" id="serverIP">Anixpvp.ws</strong>
+            <button class="copy-btn" onclick="copyIP()" title="Скопировать">📋</button>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="number">02 — INTELLIGENCE</div>
-        <h3>OSINT Analysis</h3>
-        <p>
-          Исследование информации из открытых источников,
-          проверка данных и цифровая аналитика.
-        </p>
-        <div class="skills">
-          <span class="tag">Open Sources</span>
-          <span class="tag">Digital Footprints</span>
-          <span class="tag">Research</span>
-          <span class="tag">Verification</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="number">03 — DEVELOPMENT</div>
-        <h3>Vibe Coding</h3>
-        <p>
-          Разработка сайтов, инструментов и прототипов
-          с использованием AI-assisted development.
-        </p>
-        <div class="skills">
-          <span class="tag">HTML / CSS</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">AI Tools</span>
-          <span class="tag">Automation</span>
-        </div>
-      </div>
     </div>
-  </div>
 </section>
 
-<section id="projects">
-  <div class="container">
-    <div class="section-label">03 / PORTFOLIO</div>
-    <h2>Projects & Research</h2>
+<!-- ПРИВИЛЕГИИ -->
+<section id="privileges" class="privileges">
+    <div class="container">
+        <h2 class="section-title">Наши привилегии</h2>
+        <p class="section-sub">Выбери срок и получи доступ мгновенно</p>
+        <div class="cards">
 
-    <div class="grid">
-      <div class="card project">
-        <div class="status">PLANNED PROJECT</div>
-        <h3>OSINT Research</h3>
-        <p>
-          Учебное исследование открытых источников,
-          проверка достоверности информации и
-          документирование результатов.
-        </p>
-        <small>OSINT / Research / Verification</small>
-      </div>
+            <div class="card card-premium">
+                <div class="card-icon">⭐</div>
+                <h3>PREMIUM</h3>
+                <div class="price" data-base="199">199 ₽</div>
+                <ul class="features">
+                    <li>Цветной ник в чате</li>
+                    <li>/fly в лобби</li>
+                    <li>2 дополнительных дома</li>
+                    <li>Доступ к /kit vip</li>
+                </ul>
+                <div class="tariffs">
+                    <button class="tariff active" data-days="30" data-mult="1">30д</button>
+                    <button class="tariff" data-days="90" data-mult="2.5">90д</button>
+                    <button class="tariff" data-days="180" data-mult="4">180д</button>
+                    <button class="tariff" data-days="0" data-mult="8">∞</button>
+                </div>
+                <button class="buy-btn" data-id="premium" data-name="PREMIUM">Купить</button>
+            </div>
 
-      <div class="card project">
-        <div class="status">PLANNED PROJECT</div>
-        <h3>Cybersecurity Lab</h3>
-        <p>
-          Практическое изучение сетевых технологий,
-          основ Linux, безопасности и учебных CTF-задач.
-        </p>
-        <small>Cybersecurity / Linux / CTF</small>
-      </div>
+            <div class="card card-gercog">
+                <div class="card-icon">🔥</div>
+                <h3>ГЕРЦОГ</h3>
+                <div class="price" data-base="499">499 ₽</div>
+                <ul class="features">
+                    <li>Все функции PREMIUM</li>
+                    <li>/fly везде</li>
+                    <li>5 дополнительных домов</li>
+                    <li>/kit premium каждый день</li>
+                    <li>Цветной префикс</li>
+                    <li>Убирается КД при ТП</li>
+                </ul>
+                <div class="tariffs">
+                    <button class="tariff active" data-days="30" data-mult="1">30д</button>
+                    <button class="tariff" data-days="90" data-mult="2.5">90д</button>
+                    <button class="tariff" data-days="180" data-mult="4">180д</button>
+                    <button class="tariff" data-days="0" data-mult="8">∞</button>
+                </div>
+                <button class="buy-btn" data-id="gercog" data-name="ГЕРЦОГ">Купить</button>
+            </div>
 
-      <div class="card project">
-        <div class="status">PLANNED PROJECT</div>
-        <h3>AI Web Development</h3>
-        <p>
-          Создание веб-приложений и цифровых инструментов
-          с применением AI-assisted coding.
-        </p>
-        <small>Vibe Coding / AI / Web</small>
-      </div>
+            <div class="card card-titan popular">
+                <div class="badge">ХИТ</div>
+                <div class="card-icon">⚡</div>
+                <h3>ТИТАН</h3>
+                <div class="price" data-base="999">999 ₽</div>
+                <ul class="features">
+                    <li>Все функции ГЕРЦОГ</li>
+                    <li>/god в лобби</li>
+                    <li>10 дополнительных домов</li>
+                    <li>/kit titan каждый день</li>
+                    <li>Уникальный префикс</li>
+                    <li>Приоритетный вход</li>
+                </ul>
+                <div class="tariffs">
+                    <button class="tariff active" data-days="30" data-mult="1">30д</button>
+                    <button class="tariff" data-days="90" data-mult="2.5">90д</button>
+                    <button class="tariff" data-days="180" data-mult="4">180д</button>
+                    <button class="tariff" data-days="0" data-mult="8">∞</button>
+                </div>
+                <button class="buy-btn" data-id="titan" data-name="ТИТАН">Купить</button>
+            </div>
+
+            <div class="card card-knyaz">
+                <div class="card-icon">👑</div>
+                <h3>КНЯЗЬ</h3>
+                <div class="price" data-base="1999">1999 ₽</div>
+                <ul class="features">
+                    <li>Все функции ТИТАН</li>
+                    <li>/heal и /feed</li>
+                    <li>Неограниченно домов</li>
+                    <li>/kit knyaz каждый день</li>
+                    <li>Свой уникальный префикс</li>
+                    <li>Личный варп</li>
+                    <li>Приоритетная поддержка</li>
+                </ul>
+                <div class="tariffs">
+                    <button class="tariff active" data-days="30" data-mult="1">30д</button>
+                    <button class="tariff" data-days="90" data-mult="2.5">90д</button>
+                    <button class="tariff" data-days="180" data-mult="4">180д</button>
+                    <button class="tariff" data-days="0" data-mult="8">∞</button>
+                </div>
+                <button class="buy-btn" data-id="knyaz" data-name="КНЯЗЬ">Купить</button>
+            </div>
+
+        </div>
     </div>
-  </div>
 </section>
 
-<section id="learning">
-  <div class="container">
-    <div class="section-label">04 / DEVELOPMENT</div>
-    <h2>Learning Journey</h2>
+<!-- ВАЛЮТА -->
+<section id="currency" class="currency">
+    <div class="container">
+        <h2 class="section-title">Игровая валюта</h2>
+        <p class="section-sub">Пополни баланс монет и токенов для покупок на сервере</p>
 
-    <div class="timeline">
-      <div class="timeline-item">
-        <h3>Cybersecurity Fundamentals</h3>
-        <p>Изучение сетей, операционных систем и базовой безопасности.</p>
-      </div>
-      <div class="timeline-item">
-        <h3>OSINT Methodology</h3>
-        <p>Изучение инструментов, методов поиска и проверки открытых данных.</p>
-      </div>
-      <div class="timeline-item">
-        <h3>AI & Vibe Coding</h3>
-        <p>Практика разработки приложений и автоматизации с помощью AI.</p>
-      </div>
-      <div class="timeline-item">
-        <h3>Building a Portfolio</h3>
-        <p>Создание собственных проектов и документирование результатов.</p>
-      </div>
+        <div class="currency-tabs">
+            <button class="ctab active" data-tab="coins">🪙 Монеты</button>
+            <button class="ctab" data-tab="tokens">💎 Токены</button>
+        </div>
+
+        <div class="currency-grid active" id="tab-coins">
+            <div class="coin-card">
+                <div class="coin-icon">🪙</div>
+                <h4>1 000 монет</h4>
+                <div class="coin-price">49 ₽</div>
+                <div class="coin-bonus">без бонуса</div>
+                <button class="buy-currency" data-type="coins" data-amount="1000" data-price="49" data-name="1 000 монет">Купить</button>
+            </div>
+            <div class="coin-card popular">
+                <div class="badge">ВЫГОДНО</div>
+                <div class="coin-icon">🪙</div>
+                <h4>5 000 монет</h4>
+                <div class="coin-price">199 ₽</div>
+                <div class="coin-bonus">+500 бонус</div>
+                <button class="buy-currency" data-type="coins" data-amount="5500" data-price="199" data-name="5 500 монет">Купить</button>
+            </div>
+            <div class="coin-card">
+                <div class="coin-icon">🪙</div>
+                <h4>10 000 монет</h4>
+                <div class="coin-price">349 ₽</div>
+                <div class="coin-bonus">+1500 бонус</div>
+                <button class="buy-currency" data-type="coins" data-amount="11500" data-price="349" data-name="11 500 монет">Купить</button>
+            </div>
+            <div class="coin-card">
+                <div class="coin-icon">🪙</div>
+                <h4>25 000 монет</h4>
+                <div class="coin-price">799 ₽</div>
+                <div class="coin-bonus">+5000 бонус</div>
+                <button class="buy-currency" data-type="coins" data-amount="30000" data-price="799" data-name="30 000 монет">Купить</button>
+            </div>
+        </div>
+
+        <div class="currency-grid" id="tab-tokens">
+            <div class="coin-card token">
+                <div class="coin-icon">💎</div>
+                <h4>100 токенов</h4>
+                <div class="coin-price">99 ₽</div>
+                <div class="coin-bonus">без бонуса</div>
+                <button class="buy-currency" data-type="tokens" data-amount="100" data-price="99" data-name="100 токенов">Купить</button>
+            </div>
+            <div class="coin-card token popular">
+                <div class="badge">ВЫГОДНО</div>
+                <div class="coin-icon">💎</div>
+                <h4>500 токенов</h4>
+                <div class="coin-price">399 ₽</div>
+                <div class="coin-bonus">+50 бонус</div>
+                <button class="buy-currency" data-type="tokens" data-amount="550" data-price="399" data-name="550 токенов">Купить</button>
+            </div>
+            <div class="coin-card token">
+                <div class="coin-icon">💎</div>
+                <h4>1 000 токенов</h4>
+                <div class="coin-price">749 ₽</div>
+                <div class="coin-bonus">+150 бонус</div>
+                <button class="buy-currency" data-type="tokens" data-amount="1150" data-price="749" data-name="1 150 токенов">Купить</button>
+            </div>
+            <div class="coin-card token">
+                <div class="coin-icon">💎</div>
+                <h4>2 500 токенов</h4>
+                <div class="coin-price">1599 ₽</div>
+                <div class="coin-bonus">+500 бонус</div>
+                <button class="buy-currency" data-type="tokens" data-amount="3000" data-price="1599" data-name="3 000 токенов">Купить</button>
+            </div>
+        </div>
     </div>
-  </div>
 </section>
 
-<section id="contact">
-  <div class="container">
-    <div class="section-label">05 / GET IN TOUCH</div>
-    <h2>Let's Connect.</h2>
+<!-- АКЦИИ -->
+<section id="promo" class="promo">
+    <div class="container">
+        <h2 class="section-title">🔥 Акции и скидки</h2>
+        <p class="section-sub">Только сейчас — выгодные наборы по сниженным ценам</p>
 
-    <div class="contact-box">
-      <p style="color:var(--muted);font-size:14px">
-        Open to learning opportunities, collaboration,
-        networking and interesting technical projects.
-      </p>
-
-      <div class="contact-list">
-        <div class="contact-item">
-          <span>TELEGRAM</span>
-          <a href="https://t.me/bogReddit" target="_blank" rel="noopener noreferrer">@bogReddit ↗</a>
+        <h3 class="promo-cat">🛡️ Незер-сеты</h3>
+        <div class="promo-grid">
+            <div class="promo-card">
+                <div class="promo-icon">🛡️</div>
+                <h4>Незер-сет</h4>
+                <p class="promo-desc">Полный незеритовый сет брони</p>
+                <div class="promo-price"><span class="old">199 ₽</span><span class="new">149 ₽</span></div>
+                <button class="buy-promo" data-id="nether-set" data-name="Незер-сет" data-price="149">Купить</button>
+            </div>
+            <div class="promo-card">
+                <div class="promo-icon">🛡️</div>
+                <h4>Незер-сет + меч</h4>
+                <p class="promo-desc">Сет брони + незеритовый меч</p>
+                <div class="promo-price"><span class="old">299 ₽</span><span class="new">219 ₽</span></div>
+                <button class="buy-promo" data-id="nether-set-sword" data-name="Незер-сет + меч" data-price="219">Купить</button>
+            </div>
+            <div class="promo-card">
+                <div class="promo-icon">🛡️</div>
+                <h4>Незер-сет x3</h4>
+                <p class="promo-desc">Три сета для команды</p>
+                <div class="promo-price"><span class="old">549 ₽</span><span class="new">399 ₽</span></div>
+                <button class="buy-promo" data-id="nether-set-x3" data-name="Незер-сет x3" data-price="399">Купить</button>
+            </div>
         </div>
 
-        <div class="contact-item">
-          <span>DISCORD</span>
-          slim_swat
+        <h3 class="promo-cat">💎 Алмазные сеты</h3>
+        <div class="promo-grid">
+            <div class="promo-card">
+                <div class="promo-icon">💎</div>
+                <h4>Алмазный сет</h4>
+                <p class="promo-desc">Полный алмазный сет брони</p>
+                <div class="promo-price"><span class="old">149 ₽</span><span class="new">99 ₽</span></div>
+                <button class="buy-promo" data-id="diamond-set" data-name="Алмазный сет" data-price="99">Купить</button>
+            </div>
+            <div class="promo-card">
+                <div class="promo-icon">💎</div>
+                <h4>Алмазный сет + меч</h4>
+                <p class="promo-desc">Сет брони + алмазный меч</p>
+                <div class="promo-price"><span class="old">219 ₽</span><span class="new">159 ₽</span></div>
+                <button class="buy-promo" data-id="diamond-set-sword" data-name="Алмазный сет + меч" data-price="159">Купить</button>
+            </div>
+            <div class="promo-card">
+                <div class="promo-icon">💎</div>
+                <h4>Алмазный сет x3</h4>
+                <p class="promo-desc">Три сета для команды</p>
+                <div class="promo-price"><span class="old">399 ₽</span><span class="new">279 ₽</span></div>
+                <button class="buy-promo" data-id="diamond-set-x3" data-name="Алмазный сет x3" data-price="279">Купить</button>
+            </div>
         </div>
 
-        <div class="contact-item">
-          <span>EMAIL</span>
-          <a href="mailto:xamtidamti@gmail.com">xamtidamti@gmail.com ↗</a>
+        <h3 class="promo-cat">🍎 Яблоки</h3>
+        <div class="promo-grid">
+            <div class="promo-card">
+                <div class="promo-icon">🍎</div>
+                <h4>16 золотых яблок</h4>
+                <p class="promo-desc">Восстановление и регенерация</p>
+                <div class="promo-price"><span class="old">99 ₽</span><span class="new">69 ₽</span></div>
+                <button class="buy-promo" data-id="golden-apple-16" data-name="16 золотых яблок" data-price="69">Купить</button>
+            </div>
+            <div class="promo-card">
+                <div class="promo-icon">🍎</div>
+                <h4>32 золотых яблока</h4>
+                <p class="promo-desc">Запас на несколько боёв</p>
+                <div class="promo-price"><span class="old">179 ₽</span><span class="new">129 ₽</span></div>
+                <button class="buy-promo" data-id="golden-apple-32" data-name="32 золотых яблока" data-price="129">Купить</button>
+            </div>
+            <div class="promo-card">
+                <div class="promo-icon">🍏</div>
+                <h4>Зачарованное яблоко</h4>
+                <p class="promo-desc">Мощная регенерация и сопротивление</p>
+                <div class="promo-price"><span class="old">249 ₽</span><span class="new">189 ₽</span></div>
+                <button class="buy-promo" data-id="enchanted-apple" data-name="Зачарованное яблоко" data-price="189">Купить</button>
+            </div>
         </div>
 
-        <div class="contact-item">
-          <span>GITHUB</span>
-          <span>Coming soon</span>
+        <h3 class="promo-cat">🧪 Зелья</h3>
+        <div class="promo-grid">
+            <div class="promo-card">
+                <div class="promo-icon">🧪</div>
+                <h4>Зелье силы II</h4>
+                <p class="promo-desc">+6 урона в ближнем бою (8 мин)</p>
+                <div class="promo-price"><span class="old">79 ₽</span><span class="new">49 ₽</span></div>
+                <button class="buy-promo" data-id="potion-strength" data-name="Зелье силы II" data-price="49">Купить</button>
+            </div>
+            <div class="promo-card">
+                <div class="promo-icon">🧪</div>
+                <h4>Зелье скорости II</h4>
+                <p class="promo-desc">Быстрое перемещение (8 мин)</p>
+                <div class="promo-price"><span class="old">79 ₽</span><span class="new">49 ₽</span></div>
+                <button class="buy-promo" data-id="potion-speed" data-name="Зелье скорости II" data-price="49">Купить</button>
+            </div>
+            <div class="promo-card">
+                <div class="promo-icon">🧪</div>
+                <h4>Зелье регенерации II</h4>
+                <p class="promo-desc">Восстановление HP (45 сек)</p>
+                <div class="promo-price"><span class="old">129 ₽</span><span class="new">89 ₽</span></div>
+                <button class="buy-promo" data-id="potion-regen" data-name="Зелье регенерации II" data-price="89">Купить</button>
+            </div>
+            <div class="promo-card">
+                <div class="promo-icon">🧪</div>
+                <h4>Набор зелий PvP</h4>
+                <p class="promo-desc">Сила + скорость + регенерация</p>
+                <div class="promo-price"><span class="old">299 ₽</span><span class="new">199 ₽</span></div>
+                <button class="buy-promo" data-id="potion-pvp-pack" data-name="Набор зелий PvP" data-price="199">Купить</button>
+            </div>
         </div>
-      </div>
     </div>
-  </div>
 </section>
 
-</main>
+<!-- ОТЗЫВЫ -->
+<section id="reviews" class="reviews">
+    <div class="container">
+        <h2 class="section-title">Отзывы игроков</h2>
+        <p class="section-sub">Реальные истории от наших покупателей</p>
+
+        <div class="reviews-list" id="reviewsList">
+            <div class="reviews-loading">Загружаем отзывы…</div>
+        </div>
+
+        <div class="review-form-wrap">
+            <h3>Оставить отзыв</h3>
+            <form id="reviewForm">
+                <div class="form-row">
+                    <label>
+                        Ник в Minecraft
+                        <input type="text" id="revNick" placeholder="Steve" required minlength="3" maxlength="16">
+                    </label>
+                    <label>
+                        Оценка
+                        <select id="revRating" required>
+                            <option value="5" selected>⭐⭐⭐⭐⭐ Отлично</option>
+                            <option value="4">⭐⭐⭐⭐ Хорошо</option>
+                            <option value="3">⭐⭐⭐ Нормально</option>
+                            <option value="2">⭐⭐ Плохо</option>
+                            <option value="1">⭐ Ужасно</option>
+                        </select>
+                    </label>
+                </div>
+                <label>
+                    Отзыв
+                    <textarea id="revText" rows="4" placeholder="Расскажи, как тебе сервер..." required minlength="10" maxlength="500"></textarea>
+                </label>
+                <button type="submit" class="pay-btn">Отправить отзыв</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ПОДДЕРЖКА -->
+<section id="support" class="support">
+    <div class="container">
+        <h2 class="section-title">Поддержка</h2>
+        <p class="section-sub">Свяжись с нами удобным способом</p>
+
+        <div class="support-grid">
+            <a href="https://t.me/owner_Anixpvp" target="_blank" class="support-card tg">
+                <div class="support-icon">✈️</div>
+                <div class="support-name">Telegram</div>
+                <div class="support-value">@owner_Anixpvp</div>
+            </a>
+            <a href="https://discord.gg/X9DufA5am" target="_blank" class="support-card ds">
+                <div class="support-icon">💬</div>
+                <div class="support-name">Discord</div>
+                <div class="support-value">Присоединиться</div>
+            </a>
+            <a href="mailto:xamtidamti@gmail.com" class="support-card mail">
+                <div class="support-icon">📧</div>
+                <div class="support-name">Email</div>
+                <div class="support-value">xamtidamti@gmail.com</div>
+            </a>
+        </div>
+    </div>
+</section>
 
 <footer>
-  <div class="container">
-    © 2026 — Personal Cyber Intelligence Portfolio.
-    Built with curiosity and ambition.
-  </div>
+    <div class="container">
+        <p>© 2025 AnixPVP. Все права защищены. Не связан с Mojang AB.</p>
+    </div>
 </footer>
 
+<!-- МОДАЛКА -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <button class="close" aria-label="Закрыть">&times;</button>
+        <h3>Оформление покупки</h3>
+        <form id="payForm">
+            <label>
+                Ник в Minecraft
+                <input type="text" id="nickname" placeholder="Steve" required minlength="3" maxlength="16">
+            </label>
+            <label>
+                Email для чека
+                <input type="email" id="email" placeholder="you@example.com" required>
+            </label>
+            <div class="summary">
+                <div class="summary-row"><span>Товар</span><strong id="selectedName">—</strong></div>
+                <div class="summary-row"><span id="termLabel">Срок</span><strong id="selectedTerm">—</strong></div>
+                <div class="summary-row total"><span>Итого</span><strong id="selectedPrice">—</strong></div>
+            </div>
+            <button type="submit" class="pay-btn">Перейти к оплате</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
